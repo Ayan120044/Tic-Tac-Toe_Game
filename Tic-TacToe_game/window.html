@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Win</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(360deg, #0d47a1, #1976d2, #42a5f5);
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .window{
+            height: 15rem;
+            width: 22rem;
+            text-align: center;
+            padding: 1rem;
+            background: whitesmoke;
+            box-shadow: 2px 2px 10px 5px rgba(0, 0, 0, 0.434);
+            border-radius: 10px;
+            animation: slide 1.5s ease 1;
+        }
+        .btn{
+            height: 2rem;
+            width: 6rem;
+            display: inline-grid;
+            place-items: center;
+            margin: 1rem;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            color: whitesmoke;
+            cursor: pointer;
+            box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8),inset 1px 1px 5px rgba(0, 0, 0, 0.164);
+        }
+        .btn:hover{
+            opacity: 0.8;
+        }
+        p{
+            margin-top: 1rem;
+            color: rgb(86, 82, 86);
+        }
+        h1{
+            margin-top: 1rem;
+            color: #f47221;
+        }
+        .play{
+            background: royalblue;
+        }
+        .exit{   
+            background: #E53935;
+        }
+
+        @keyframes slide {
+            0%{ 
+                opacity: 0;
+                transform: translateY(-200%);
+            }
+            
+            100%{
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1; 
+        }
+
+        /* ===== RESPONSIVENESS ===== */
+
+/* Tablets and small desktops */
+@media (max-width: 1024px) {
+  .window {
+    width: 20rem;
+    height: auto;
+    padding: 1rem;
+  }
+  h1 {
+    font-size: 1.8rem;
+  }
+  p {
+    font-size: 1rem;
+  }
+  .btn {
+    width: 5.5rem;
+    height: 2rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  .window {
+    height: auto;
+    padding: 1rem;
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
+  p {
+    font-size: 0.9rem;
+    margin-top: 0.8rem;
+  }
+  .btn {
+    width: 80%;
+    height: 2.2rem;
+    margin: 0.5rem auto;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: center;
+  }
+  .play{
+    margin-top: 1.5rem;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .window {
+    width: 80%;
+    padding: 0.8rem;
+  }
+  h1 {
+    font-size: 1.3rem;
+  }
+  p {
+    font-size: 0.85rem;
+  }
+}
+    </style>
+</head>
+<body>
+    <canvas id="confetti"></canvas>
+
+    <div class="window">
+        <h1>Congratulation 🎉</h1>
+        <p>The game is over and you won the match.It was a smart play and a well-deserved victory. Better luck next time to the opponent!</p>
+        <div class="btn play">New game</div>
+        <div class="btn exit">Exit</div>
+    </div>
+    <script>
+    // win sound
+    function winsound(){
+      let audio=new Audio("contentOfGame/win.mp3");
+      audio.play();
+    }
+    winsound();
+    // Confetti effect
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const pieces = [];
+    const numberOfPieces = 100;
+
+    for (let i = 0; i < numberOfPieces; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        size: Math.random() * 8 + 4,
+        color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+        speed: Math.random() * 3 + 2,
+        rotation: Math.random() * 360,
+        rotationSpeed: Math.random() * 10 - 5
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      pieces.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+
+        p.y += p.speed;
+        p.rotation += p.rotationSpeed;
+
+        if (p.y > canvas.height) {
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    // Resize support
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    let new_game=document.querySelector('.play');
+    let exit=document.querySelector('.exit');
+
+    new_game.addEventListener('click',()=>{
+        window.location.href="main_game.html";
+    });
+    
+    exit.addEventListener('click',()=>{
+        window.close();
+    });
+  </script>
+</body>
+</html>

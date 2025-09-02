@@ -1,0 +1,246 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+nav{
+    height: 4rem;
+    width: 100%;
+    background: #00000078;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0a1a2f; /* dark teal/navy */
+    border-bottom: 0.5px solid rgba(0, 255, 255, 0.8); 
+    position: sticky;
+    top: 0;
+    left: 0;
+}
+body{
+    background: #0d0b1f; /* dark navy/purple */
+    color: #ffffff;
+}
+#logo{
+    height: 3rem;
+    width: max-content;
+    /* border: 2px solid rgb(220, 13, 13); */
+    margin-left: 2rem;
+    display: flex;
+    align-items: center;
+
+}
+#img{
+    background-image: url("contentOfGame/logo.png");
+    background-size: cover;
+    height: 2.5rem;
+    width: 2.5rem;
+    border-radius: 10px;
+}
+#logo >p{
+    font-size: x-large;
+    font-family: cursive;
+    font-weight: bolder;
+    margin-left: 10px;
+}
+#community{
+    /* background: #0000006d; */
+    height: 2.5rem;
+    width: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+}
+a{
+    text-decoration: none;
+    color: whitesmoke;
+}
+#right-sec{
+    height: 3rem;
+    width: 15rem;
+    /* border: 2px solid rgb(236, 13, 13); */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-right: 1.5rem;
+}
+#right-sec>button{
+    height: 2rem;
+    width: 5rem;
+    /* border: none; */
+    border-radius: 5px;
+}
+#main-container{
+    height: calc(100vh - 4rem);
+    width: 100%;
+    /* border: 2px solid cyan; */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif;
+}
+#main-container >h1 {
+    font-size: 4rem;
+    color:#00ff99;
+}
+#name{
+    background: linear-gradient(90deg, #00c6ff, #7b2ff7, #ff4ecd,#00c6ff, #742de6, #e308a5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text; 
+    animation: fade 2s ease infinite reverse;
+}
+#main-container p{
+    font-size:larger;
+    margin: 2rem;
+    font-family: cursive;
+}
+.main-btn{
+    margin: 1rem;
+    height: 3rem;
+    width: 9rem;
+    border-radius:15px;
+    border: none;
+    font-weight: bold;
+    font-size: 1rem;  
+}
+@keyframes fade {
+  0%, 100% { opacity: 0.4; }   /* fully transparent */
+  50%      { opacity: 1; } 
+
+}
+#st-game{
+    background: linear-gradient(45deg, #7b2ff7, #ff4ecd);
+    box-shadow: 1px 1px 20px 5px rgba(163, 14, 227, 0.378),inset 1px 1px 10px rgba(0, 0, 0, 0.96);
+    font-size: large;
+    width: 10rem;
+}
+#st-game:hover,#st-game:active{
+    box-shadow: none;
+    opacity: 0.8;
+}
+.rules{
+    border: 3px solid #00ff99;
+    background: none;
+    color: #00ff99;
+    width: 11rem;
+    padding: 5px;
+}
+.rules:hover,.rules:active{
+    color: #00ff9968;
+    border: 3px solid #00ff9968 ;
+}
+#news{
+    background: none;
+    color: whitesmoke;
+    border: 2px solid cyan;
+    font: bold;
+    color: cyan;
+}
+#news:hover,#news:active{
+    color: rgba(0, 255, 255, 0.475);
+    border: 2px solid rgba(0, 255, 255, 0.475);
+}
+#play-now{
+    background: cyan;
+    color: black;
+    border: none;
+    font-weight: bold;
+    box-shadow: inset 1px 1px 10px 1px rgba(54, 52, 52, 0.3);
+}
+#play-now:hover,#play-now:active{
+    background: rgba(0, 255, 255, 0.5);
+    color: rgba(0, 0, 0, 0.5);
+}
+#community:hover{
+    opacity: 0.5;
+}
+button{
+    cursor: pointer;
+}
+
+/* ===== RESPONSIVENESS ===== */
+
+/* Tablets and smaller desktops */
+@media (max-width: 1024px) {
+  #main-container > h1 {
+    font-size: 3rem;
+  }
+  #main-container p {
+    font-size: 1rem;
+    margin: 1.5rem;
+  }
+  #community{
+    position: absolute;
+    top: 0.8rem;
+  }
+  #news{
+    margin-left: 2rem;
+  }
+  #st-game, .rules {
+    width: 10rem;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+  nav {
+    height: auto;
+    padding: 0.5rem;
+    text-align: center;
+  }
+
+  #logo {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  #news{
+    display: none;
+  }
+  #play-now{
+    display: none;
+  }
+ #community{
+    position: absolute;
+    right: 1rem;
+ }
+  #main-container > h1 {
+    font-size: 2.2rem;
+  }
+
+  #main-container p {
+    font-size: 1rem;
+    margin: 1rem;
+  }
+
+  section > button {
+    width: 100%;
+    max-width: 15rem;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  #main-container > h1 {
+    font-size: 1.8rem;
+  }
+
+  #main-container p {
+    font-size: 0.9rem;
+  }
+
+  #right-sec {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .main-btn {
+    width: 90%;
+    font-size: 0.9rem;
+    height: 2.5rem;
+  }
+}
